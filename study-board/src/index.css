@@ -1,5 +1,5 @@
 :root {
-  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--on-surface);
   background: var(--background);
   color-scheme: light;
@@ -8,26 +8,27 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --background: #f7f2fa;
-  --surface: #fffaff;
-  --surface-container: #f0eaf3;
-  --surface-high: #e9e1ee;
-  --on-surface: #211d25;
-  --on-surface-variant: #514a57;
-  --outline: #817987;
-  --outline-variant: #d3cad9;
-  --primary: #5b42b5;
+  --background: #eef4fc;
+  --surface: #ffffff;
+  --surface-container: rgb(255 255 255 / 68%);
+  --surface-high: rgb(255 255 255 / 88%);
+  --on-surface: #182232;
+  --on-surface-variant: #536276;
+  --outline: #9cacc1;
+  --outline-variant: rgb(255 255 255 / 78%);
+  --primary: #087aff;
   --on-primary: #ffffff;
-  --primary-container: #e9ddff;
-  --on-primary-container: #271057;
-  --secondary-container: #dce8f7;
-  --on-secondary-container: #14283d;
-  --tertiary-container: #ffddd5;
-  --on-tertiary-container: #3c0909;
-  --success-container: #d7f2dc;
-  --on-success-container: #113821;
-  --error: #b3261e;
-  --shadow: 0 8px 24px rgb(42 26 59 / 9%);
+  --primary-container: rgb(10 132 255 / 14%);
+  --on-primary-container: #073d78;
+  --secondary-container: rgb(88 175 255 / 15%);
+  --on-secondary-container: #123b62;
+  --tertiary-container: rgb(255 159 67 / 17%);
+  --on-tertiary-container: #653800;
+  --success-container: rgb(48 209 88 / 15%);
+  --on-success-container: #14532d;
+  --error: #d92d39;
+  --shadow: 0 18px 48px rgb(42 74 118 / 12%), 0 2px 8px rgb(42 74 118 / 6%);
+  --glass-blur: blur(24px) saturate(180%);
 
   font-size: 16px;
   line-height: 1.5;
@@ -36,26 +37,26 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #15121a;
-    --surface: #211d26;
-    --surface-container: #2b2630;
-    --surface-high: #37313d;
-    --on-surface: #eee7f2;
-    --on-surface-variant: #d0c5d5;
-    --outline: #9b91a1;
-    --outline-variant: #49424e;
-    --primary: #cfbdff;
-    --on-primary: #321b78;
-    --primary-container: #382765;
-    --on-primary-container: #ecddff;
-    --secondary-container: #303e50;
-    --on-secondary-container: #d7e5f8;
-    --tertiary-container: #5a2926;
-    --on-tertiary-container: #ffdad2;
-    --success-container: #214b32;
-    --on-success-container: #c1f0ca;
-    --error: #ffb4ab;
-    --shadow: 0 8px 24px rgb(0 0 0 / 28%);
+    --background: #091321;
+    --surface: #182638;
+    --surface-container: rgb(30 48 69 / 76%);
+    --surface-high: rgb(47 68 92 / 88%);
+    --on-surface: #f3f7fc;
+    --on-surface-variant: #c1cede;
+    --outline: #71849c;
+    --outline-variant: rgb(210 228 249 / 15%);
+    --primary: #68aaff;
+    --on-primary: #08284d;
+    --primary-container: rgb(10 132 255 / 28%);
+    --on-primary-container: #e6f2ff;
+    --secondary-container: rgb(74 144 208 / 25%);
+    --on-secondary-container: #e0f1ff;
+    --tertiary-container: rgb(255 159 67 / 23%);
+    --on-tertiary-container: #ffddb5;
+    --success-container: rgb(48 209 88 / 22%);
+    --on-success-container: #c4f5d1;
+    --error: #ff8b93;
+    --shadow: 0 22px 56px rgb(0 0 0 / 32%), 0 2px 10px rgb(0 0 0 / 20%);
   }
 }
 
@@ -67,6 +68,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 4%, rgb(10 132 255 / 12%), transparent 36rem),
+    radial-gradient(ellipse at 90% 30%, rgb(88 175 255 / 13%), transparent 32rem),
+    var(--background);
 }
 
 button,
@@ -102,8 +107,8 @@ h3 {
 h1 {
   margin-bottom: 12px;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.065em;
+  font-weight: 750;
+  letter-spacing: -0.055em;
   line-height: 0.98;
 }
 
