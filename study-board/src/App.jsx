@@ -1,130 +1,130 @@
-import { useEffect, useRef, useState } from 'react'
-import TaskCard from './TaskCard'
-import StatsCard from './StatsCard'
-import AddTaskForm from './AddTaskForm'
-import Filters from './Filters'
 import './App.css'
-import EditTaskForm from './EditTaskForm'
 
-const initialTasks = [
-  { id: 0, status: "completed", title: "Task 1", description: "This is a sample task.", subject: "Math" },
-  { id: 1, status: "in-progress", title: "Another Task", description: "This is another sample task.", subject: "Science" },
+const steps = [
+  {
+    number: '01',
+    time: 'First, when you’re ready',
+    title: 'Find the right support',
+    items: [
+      'If the death was unexpected or someone needs urgent help, call 911. If it was expected at home, follow the care team’s instructions.',
+      'Let a family member, friend, or someone you trust know what has happened. You do not have to make every decision alone.',
+      'If your loved one was in a hospital or care facility, ask the staff what happens next.',
+    ],
+    link: {
+      href: 'https://myhealth.alberta.ca/palliative-care/resources/final-days/when-death-happens',
+      text: 'Read about an expected death at home',
+    },
+  },
+  {
+    number: '02',
+    time: 'In the coming days',
+    title: 'Make arrangements',
+    items: [
+      'Contact a funeral home or cremation provider. They can help with transportation, paperwork, and the next decisions.',
+      'Look for any written wishes or prepaid arrangements. Ask about burial or cremation, a gathering, and any cultural or spiritual traditions you want to honour.',
+      'Ask for an itemized estimate before agreeing to services. Take the time you need to ask questions or compare options.',
+    ],
+    link: {
+      href: 'https://open.alberta.ca/publications/guide-to-completing-alss-funeral-benefits-application',
+      text: 'Explore Alberta funeral benefits',
+    },
+    note: 'If paying for a funeral is difficult, ask about eligibility for financial help before making arrangements.',
+  },
+  {
+    number: '03',
+    time: 'When you feel able',
+    title: 'Take care of paperwork',
+    items: [
+      'Ask the funeral provider about registering the death and getting proof of death. Different organizations may ask for different documents.',
+      'Find the will and identify the person responsible for the estate. Keep important documents and funeral receipts together.',
+      'Notify government programs, banks, insurers, and other organizations as appropriate. Some benefits may need to be stopped or applied for.',
+    ],
+    link: {
+      href: 'https://www.canada.ca/en/services/life-events/death.html',
+      text: 'See the Government of Canada’s guide',
+    },
+  },
 ]
 
 function App() {
-  const [tasks, setTasks] = useState(initialTasks);
-  const [showAddTaskForm, setShowAddTaskForm] = useState(false);
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [editingId, setEditingId] = useState(null);
-  const addTaskDialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = addTaskDialogRef.current;
-
-    if (showAddTaskForm && !dialog.open) {
-      dialog.showModal();
-    } else if (!showAddTaskForm && dialog.open) {
-      dialog.close();
-    }
-  }, [showAddTaskForm]);
-
-  const query = searchQuery.trim().toLowerCase();
-  const matchesSearch = (task) => task.title.toLowerCase().includes(query)
-    || task.description.toLowerCase().includes(query)
-    || task.subject.toLowerCase().includes(query);
-  const matchesStatus = (task) => statusFilter === 'all' || task.status === statusFilter;
-  const visibleTasks = tasks.filter(task => matchesSearch(task) && matchesStatus(task));
-  const completedTasks = tasks.filter(task => task.status === "completed").length;
-  const notStartedTasks = tasks.filter(task => task.status === "not-started").length;
-  const inProgressTasks = tasks.filter(task => task.status === "in-progress").length;
-
-  const handleAdd = (title, description, subject) => {
-    setTasks((prevTasks) => [
-      ...prevTasks,
-      { id: crypto.randomUUID(), status: "not-started", title: title, description: description, subject: subject }
-    ]);
-    setShowAddTaskForm(false);
-  };
-
-  const handleSave = (id, changes) => {
-    setTasks((prevTasks) => prevTasks.map(task => task.id === id ? { ...task, ...changes } : task));
-    setEditingId(null);
-  };
-
-  function setStatus(id, status) {
-    setTasks((prevTasks) => prevTasks.map(task => task.id === id ? { ...task, status: status } : task))
-  }
-
-  const handleReset = (id) => {
-    setStatus(id, "not-started");
-  };
-
-  const handleStart = (id) => {
-    setStatus(id, "in-progress");
-  };
-
-  const handleComplete = (id) => {
-    setStatus(id, "completed");
-  };
-
-  const handleDelete = (id) => {
-    setTasks((prevTasks) => prevTasks.filter(task => task.id !== id));
-  };
-
   return (
-    <main className="app-shell">
-      <header className="dashboard-hero">
-        <div className="dashboard-hero__copy">
-          <p className="eyebrow"><span aria-hidden="true">✦</span> YOUR STUDY SPACE</p>
-          <h1>Study Board</h1>
-          <p className="dashboard-hero__description">
-            Small steps, bright ideas. Keep your learning moving forward.
-          </p>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-art__orbit">
-            <span className="hero-art__sparkle">✳</span>
-            <span className="hero-art__dot" />
-          </div>
-          <p>MAKE<br />ROOM<br />TO GROW</p>
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#top">
+            <span className="brand-mark" aria-hidden="true">✳</span>
+            <span>Here for you <small>Alberta</small></span>
+          </a>
+          <a className="header-link" href="#support">Find support <span aria-hidden="true">↗</span></a>
         </div>
       </header>
-      <section className="stats-grid" aria-label="Study progress">
-          <StatsCard label="Total Tasks" value={tasks.length} />
-          <StatsCard label="Completed Tasks" value={completedTasks} />
-          <StatsCard label="In-Progress Tasks" value={inProgressTasks} />
-          <StatsCard label="Not Started Tasks" value={notStartedTasks} />
-      </section>
-      <section className="tasks-section" aria-labelledby="tasks-title">
-        <div className="tasks-heading">
-          <div>
-            <p className="eyebrow">YOUR PLAN</p>
-            <h2 id="tasks-title">Study tasks</h2>
+
+      <main id="top">
+        <section className="hero" aria-labelledby="page-title">
+          <div className="hero-copy">
+            <p className="eyebrow">A GENTLE GUIDE FOR ALBERTANS</p>
+            <h1>You don’t have to do this alone.</h1>
+            <p className="hero-description">
+              If someone close to you has died, we’re so sorry. There is a lot to take in.
+              We’re here to help you find your next step, at your own pace.
+            </p>
+            <a className="primary-link" href="#next-steps">See the next steps <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="tasks-heading__count">
-            {visibleTasks.length} {visibleTasks.length === 1 ? 'task' : 'tasks'} in view
-          </p>
-        </div>
-        <Filters searchText={searchQuery} onSearch={(query) => setSearchQuery(query)} statusFilter={statusFilter} onStatusChange={(status) => setStatusFilter(status)} />
-        <div className="task-list">
-          {tasks.length === 0 && <p className="task-list__message">You're all caught up!</p>}
-          {visibleTasks.length === 0 && tasks.length > 0 && <p className="task-list__message">No tasks match your search.</p>}
-          {visibleTasks.map(task => (
-            task.id === editingId
-              ? <EditTaskForm key={task.id} task={task} onSave={(changes) => {
-                  handleSave(task.id, changes);
-                }} onCancel={() => setEditingId(null)} />
-              : <TaskCard key={task.id} {...task} onEdit={() => setEditingId(task.id)} onReset={() => handleReset(task.id)} onStart={() => handleStart(task.id)} onComplete={() => handleComplete(task.id)} onDelete={() => handleDelete(task.id)} />
-          ))}
-          <button className="task-list__add" type="button" aria-label="Create task" onClick={() => setShowAddTaskForm(true)}><span aria-hidden="true">+</span></button>
-        </div>
-        <dialog ref={addTaskDialogRef} className="task-dialog" aria-labelledby="task-dialog-title" onClose={() => setShowAddTaskForm(false)}>
-          <h2 id="task-dialog-title">Create Task</h2>
-          {showAddTaskForm && <AddTaskForm onAdd={({ title, description, subject }) => handleAdd(title, description, subject)} onCancel={() => setShowAddTaskForm(false)} />}
-        </dialog>
-      </section>
-    </main>
+          <div className="hero-aside">
+            <span className="aside-symbol" aria-hidden="true">✳</span>
+            <p>One step at a time.</p>
+            <span>There is no need to do everything today.</span>
+          </div>
+        </section>
+
+        <section className="guide" id="next-steps" aria-labelledby="guide-title">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">A PLACE TO BEGIN</p>
+              <h2 id="guide-title">What to do next</h2>
+            </div>
+            <p>Every situation is different. Start wherever feels right, and ask someone you trust to help.</p>
+          </div>
+
+          <div className="step-list">
+            {steps.map((step) => (
+              <article className="step-card" key={step.number}>
+                <div className="step-number" aria-hidden="true">{step.number}</div>
+                <div className="step-content">
+                  <p className="step-time">{step.time}</p>
+                  <h3>{step.title}</h3>
+                  <ul>
+                    {step.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  {step.note && <p className="step-note">{step.note}</p>}
+                  <a className="resource-link" href={step.link.href}>
+                    {step.link.text} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="support" id="support" aria-labelledby="support-title">
+          <div>
+            <p className="eyebrow">YOU MATTER, TOO</p>
+            <h2 id="support-title">Support is here for you.</h2>
+            <p>Grief can feel different for everyone. Reach out to someone you trust, or connect with local services for help finding support.</p>
+          </div>
+          <div className="support-action">
+            <p>Not sure who to call?</p>
+            <p>Call <a href="tel:211">211</a> for help finding community and social services in Alberta.</p>
+            <a className="resource-link" href="https://ab.211.ca/">Explore 211 Alberta <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Made with care for Alberta families.</p>
+        <p>This guide is general information, not legal or medical advice. For an emergency, call 911.</p>
+      </footer>
+    </>
   )
 }
 
