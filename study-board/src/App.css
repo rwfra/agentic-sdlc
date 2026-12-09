@@ -5,6 +5,13 @@
   text-align: left;
 }
 
+.wildfire-active > .hero,
+.wildfire-active > .next,
+.wildfire-active > .section,
+.wildfire-active > .support {
+  display: none;
+}
+
 .support-tabs {
   display: flex;
   gap: 0.5rem;
