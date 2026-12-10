@@ -15,6 +15,7 @@ function loadDone() {
 
 function App() {
   const [done, setDone] = useState(loadDone)
+  const [activeTab, setActiveTab] = useState('after-a-death')
 
   useEffect(() => {
     try {
@@ -32,7 +33,24 @@ function App() {
   const nextStep = SECTIONS.flatMap((s) => s.steps).find((s) => !done.includes(s.id))
 
   return (
-    <main className="app">
+    <main className={activeTab === 'wildfire' ? 'app wildfire-active' : 'app'}>
+      <nav className="support-tabs" aria-label="Support topics">
+        <button
+          type="button"
+          aria-pressed={activeTab === 'after-a-death'}
+          onClick={() => setActiveTab('after-a-death')}
+        >
+          After a death
+        </button>
+        <button
+          type="button"
+          aria-pressed={activeTab === 'wildfire'}
+          onClick={() => setActiveTab('wildfire')}
+        >
+          Wildfire help
+        </button>
+      </nav>
+
       <header className="hero">
         <h1>We are so sorry for your loss.</h1>
         <p>
@@ -98,6 +116,50 @@ function App() {
           your funeral director, Service Canada or the Alberta government.
         </p>
       </footer>
+
+      {activeTab === 'wildfire' && (
+        <div className="wildfire">
+          <header className="hero">
+            <h1>Wildfire help in Alberta</h1>
+            <p>Start here. Follow local emergency instructions.</p>
+          </header>
+
+          <section className="wildfire-emergency" aria-labelledby="wildfire-emergency-title">
+            <p className="wildfire-label">Immediate danger</p>
+            <h2 id="wildfire-emergency-title">
+              Call <a href="tel:911">911</a> if you or someone else is in immediate danger.
+            </h2>
+          </section>
+
+          <section className="wildfire-order" aria-labelledby="wildfire-order-title">
+            <h2 id="wildfire-order-title">Under an evacuation order?</h2>
+            <p>Leave now. Do not wait for another alert or for this page to update.</p>
+            <a
+              className="wildfire-button"
+              href="https://www.emergencyalert.alberta.ca/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Check Alberta Emergency Alerts
+            </a>
+          </section>
+
+          <section className="wildfire-map" aria-labelledby="wildfire-map-title">
+            <h2 id="wildfire-map-title">Check current wildfire activity</h2>
+            <p>View Alberta’s official map for wildfire locations and status.</p>
+            <a
+              href="https://experience.arcgis.com/experience/0e45bd0ef9814d5e9ec3f87900a4cfe9"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open the Alberta Wildfire map
+            </a>
+          </section>
+          <p className="wildfire-note">
+            Use instructions from local authorities if information differs.
+          </p>
+        </div>
+      )}
     </main>
   )
 }

@@ -5,6 +5,36 @@
   text-align: left;
 }
 
+.wildfire-active > .hero,
+.wildfire-active > .next,
+.wildfire-active > .section,
+.wildfire-active > .support {
+  display: none;
+}
+
+.support-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 0.75rem;
+}
+
+.support-tabs button {
+  min-height: 44px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  background: var(--surface-container);
+  cursor: pointer;
+}
+
+.support-tabs button[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+
 .hero h1 {
   font-size: 1.9rem;
   font-weight: 600;
@@ -118,4 +148,83 @@ details p {
 
 .disclaimer {
   font-size: 0.85rem;
+}
+
+.wildfire-emergency,
+.wildfire-order,
+.wildfire-map {
+  border-radius: 1rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+}
+
+.wildfire-emergency {
+  border: 2px solid #b42318;
+  background: #fff1ed;
+  color: #631b15;
+}
+
+.wildfire-emergency h2,
+.wildfire-order h2,
+.wildfire-map h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.wildfire-emergency h2 {
+  color: inherit;
+}
+
+.wildfire-emergency a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.wildfire-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.wildfire-order,
+.wildfire-map {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow);
+}
+
+.wildfire-order p,
+.wildfire-map p {
+  margin-bottom: 0.9rem;
+}
+
+.wildfire-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.wildfire-map a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.wildfire-note {
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wildfire-emergency {
+    background: #3a1714;
+    color: #ffddd8;
+  }
 }
